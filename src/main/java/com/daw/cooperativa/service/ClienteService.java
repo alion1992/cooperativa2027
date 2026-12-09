@@ -1,0 +1,32 @@
+package com.daw.cooperativa.service;
+
+import com.daw.cooperativa.dto.ClienteResponseDTO;
+import com.daw.cooperativa.mapper.ClienteMapper;
+import com.daw.cooperativa.model.Cliente;
+import com.daw.cooperativa.repository.ClienteRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Optional;
+
+@Service
+@RequiredArgsConstructor
+public class ClienteService {
+
+    private final ClienteRepository clienteRepository;
+
+    public ClienteResponseDTO consultarCliente(Long id){
+        ClienteMapper mapperCliente = new ClienteMapper();
+
+        Cliente cliente = clienteRepository.findById(id).orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "No se ha encontrado el clinte"
+        ));
+        ClienteResponseDTO dto = mapperCliente.toDto(cliente);
+
+        return dto;
+    }
+
+}
