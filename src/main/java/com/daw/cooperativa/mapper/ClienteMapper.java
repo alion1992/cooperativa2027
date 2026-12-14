@@ -14,6 +14,9 @@ public class ClienteMapper {
         Cliente cliente = new Cliente();
         cliente.setNombre(dto.nombre());
         cliente.setApellidos(dto.apellidos());
+        cliente.setFechaNacimiento(dto.fechaNacimiento());
+        cliente.setNumTelefono(dto.numTelefono());
+
         return cliente;
     }
 

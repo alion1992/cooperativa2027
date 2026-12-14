@@ -20,11 +20,15 @@ public class Cliente {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false,length = 100)
     private String nombre;
+
 
     private String apellidos;
 
+
     private String numTelefono;
+
 
     private Date fechaNacimiento;
 

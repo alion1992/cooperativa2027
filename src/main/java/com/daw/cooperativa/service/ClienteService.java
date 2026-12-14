@@ -1,5 +1,6 @@
 package com.daw.cooperativa.service;
 
+import com.daw.cooperativa.dto.ClienteRequestDTO;
 import com.daw.cooperativa.dto.ClienteResponseDTO;
 import com.daw.cooperativa.mapper.ClienteMapper;
 import com.daw.cooperativa.model.Cliente;
@@ -28,5 +29,15 @@ public class ClienteService {
 
         return dto;
     }
+
+    public ClienteResponseDTO crearCliente(ClienteRequestDTO dto){
+        ClienteMapper mapperCliente = new ClienteMapper();
+        Cliente cliente = mapperCliente.toModel(dto);
+        cliente = clienteRepository.save(cliente);
+        return mapperCliente.toDto(cliente);
+
+    }
+
+
 
 }

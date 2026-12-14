@@ -1,14 +1,12 @@
 package com.daw.cooperativa.controller;
 
 
+import com.daw.cooperativa.dto.ClienteRequestDTO;
 import com.daw.cooperativa.dto.ClienteResponseDTO;
 import com.daw.cooperativa.service.ClienteService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/clientes")
@@ -22,4 +20,12 @@ public class ClienteController {
         ClienteResponseDTO dto = clienteService.consultarCliente(id);
         return ResponseEntity.ok(dto);
     }
+
+    @PostMapping
+    public ResponseEntity<ClienteResponseDTO> crearCliente(@RequestBody ClienteRequestDTO body){
+        ClienteResponseDTO dto = clienteService.crearCliente(body);
+        return ResponseEntity.ok(dto);
+    }
+
+
 }
