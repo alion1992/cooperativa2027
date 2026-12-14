@@ -10,7 +10,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Optional;
+import java.util.ArrayList;
+import java.util.List;
+
 
 @Service
 @RequiredArgsConstructor
@@ -35,6 +37,17 @@ public class ClienteService {
         Cliente cliente = mapperCliente.toModel(dto);
         cliente = clienteRepository.save(cliente);
         return mapperCliente.toDto(cliente);
+
+    }
+
+    public List<ClienteResponseDTO> obtenerTodas() {
+        List<Cliente> clientes = clienteRepository.findAll();
+        List<ClienteResponseDTO> clientesResponse = new ArrayList<>();
+        ClienteMapper mapperCliente = new ClienteMapper();
+        for (int i = 0; i  < clientes.size(); i++){
+            clientesResponse.add(mapperCliente.toDto(clientes.get(i)));
+        }
+        return clientesResponse;
 
     }
 
