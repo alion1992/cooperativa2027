@@ -23,6 +23,10 @@ public class Cliente {
     @Column(nullable = false,length = 100)
     private String nombre;
 
+    @OneToOne
+    @JoinColumn(name = "id_direccion")
+    private Direccion direccion;
+
 
     private String apellidos;
 
