@@ -23,7 +23,7 @@ public class Cliente {
     @Column(nullable = false,length = 100)
     private String nombre;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "id_direccion")
     private Direccion direccion;
 
