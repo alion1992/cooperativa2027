@@ -7,12 +7,10 @@ import com.daw.cooperativa.model.Cliente;
 import com.daw.cooperativa.model.Direccion;
 import org.springframework.stereotype.Component;
 
-import java.util.Optional;
-
 @Component
 public class ClienteMapper {
 
-    public Cliente toModel(ClienteRequestDTO dto){
+    public Cliente toModel(ClienteRequestDTO dto) {
         Cliente cliente = new Cliente();
         cliente.setNombre(dto.nombre());
         cliente.setApellidos(dto.apellidos());
@@ -29,10 +27,11 @@ public class ClienteMapper {
 
     }
 
-    public ClienteResponseDTO toDto(Cliente cliente){
-        DireccionDTO dto = new DireccionDTO(cliente.getDireccion().getCiudad(),"calle","numero","piso","puerta",12,"españa");
+    public ClienteResponseDTO toDto(Cliente cliente) {
 
-        return new ClienteResponseDTO(cliente.getNombre(),cliente.getApellidos(), cliente.getNumTelefono(), cliente.getFechaNacimiento(),dto);
+        DireccionDTO direccionDTO = direccionToDto(cliente.getDireccion());
+
+        return new ClienteResponseDTO(cliente.getNombre(), cliente.getApellidos(), cliente.getNumTelefono(), cliente.getFechaNacimiento(), direccionDTO);
     }
 
     public Direccion toModel(DireccionDTO dto) {
@@ -43,9 +42,19 @@ public class ClienteMapper {
         direccion.setNumero(dto.numero());
         direccion.setPiso(dto.piso());
         direccion.setPuerta(dto.puerta());
-        direccion.setCp(dto.cp());
+        direccion.setCp(dto.cp() != null ? dto.cp() : 0);
         direccion.setPais(dto.pais());
 
         return direccion;
     }
+
+    private DireccionDTO direccionToDto(Direccion direccion) {
+
+        if (direccion == null) {
+            return null;
+        }
+
+        return new DireccionDTO(direccion.getCiudad(), direccion.getCalle(), direccion.getNumero(), direccion.getPiso(), direccion.getPuerta(), direccion.getCp(), direccion.getPais());
+    }
+
 }
